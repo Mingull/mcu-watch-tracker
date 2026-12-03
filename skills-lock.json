@@ -12,8 +12,8 @@
       "source": "emilkowalski/skills",
       "sourceType": "github",
       "skillPath": "skills/pick-ui-library/SKILL.md",
-      "computedHash": "3bc44e7faccb949583f4af6c8a15b5a50acc04a5e656f5168a96e5aa43e9f3cd",
-      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c"
+      "computedHash": "088bfc6aea9057892a308b2a1d28daa91086afafbf59e60c73932c4bc6852d61",
+      "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95"
     },
     "shadcn": {
       "source": "shadcn/ui",

@@ -117,7 +117,7 @@ export function EntryDetailsDialog({ entry, saved, onOpenChange, onToggleWatched
 
 										<Progress value={totalEpisodes ? (watchedCount / totalEpisodes) * 100 : 0} />
 
-										<ul className="flex flex-col gap-1">
+										<ul className="flex flex-col gap-1 h-64">
 											{entry.episodes.map((episode, index) => {
 												const watched = saved.episodes[index] ?? false;
 												const episodeProgress = saved.episodeProgress?.[index];

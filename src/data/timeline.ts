@@ -695,14 +695,14 @@ export const timeline: Entry[] = [
 		// 5. Episodes
 		season: 1,
 		episodes: [
-			{ episode: 1, title: "Into the Ring", duration: "55m" },
-			{ episode: 2, title: "Cut Man", duration: "54m" },
-			{ episode: 3, title: "Rabbit in a Snowstorm", duration: "54m" },
-			{ episode: 4, title: "In the Blood", duration: "54m" },
-			{ episode: 5, title: "World on Fire", duration: "57m" },
+			{ episode: 1, title: "Into the Ring", duration: "54m 14s" },
+			{ episode: 2, title: "Cut Man", duration: "53m 56s" },
+			{ episode: 3, title: "Rabbit in a Snowstorm", duration: "53m 19s" },
+			{ episode: 4, title: "In the Blood", duration: "53m 34s" },
+			{ episode: 5, title: "World on Fire", duration: "56m 58s" },
 			{ episode: 6, title: "Condemned", duration: "49m 30s" },
-			{ episode: 7, title: "Stick", duration: "52m" },
-			{ episode: 8, title: "Shadows in the Glass", duration: "55m" },
+			{ episode: 7, title: "Stick", duration: "51m 28s" },
+			{ episode: 8, title: "Shadows in the Glass", duration: "54m 27s" },
 			{ episode: 9, title: "Speak of the Devil", duration: "59m" },
 			{ episode: 10, title: "Nelson v. Murdock", duration: "58m" },
 			{ episode: 11, title: "The Path of the Righteous", duration: "60m" },
@@ -733,7 +733,7 @@ export const timeline: Entry[] = [
 		// 5. Episodes
 		season: 1,
 		episodes: [
-			{ episode: 1, title: "A.K.A. Ladies Night", duration: "54m" },
+			{ episode: 1, title: "A.K.A. Ladies Night", duration: "53m 44s" },
 			{ episode: 2, title: "A.K.A. Crush Syndrome", duration: "53m" },
 			{ episode: 3, title: "A.K.A. It's Called Whiskey", duration: "56m" },
 			{ episode: 4, title: "A.K.A. 99 Friends", duration: "50m" },

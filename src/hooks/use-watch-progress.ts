@@ -48,7 +48,13 @@ export function useWatchProgress() {
 	}
 
 	function toggleFilm(e: Entry, watched: boolean) {
-		update(getEntryId(e), (saved) => ({ ...saved, watched, updatedAt: new Date().toISOString() }));
+		update(getEntryId(e), (saved) => {
+			const next = { ...saved, watched, updatedAt: new Date().toISOString() };
+			if (watched) {
+				delete next.progress;
+			}
+			return next;
+		});
 	}
 
 	function updateMovieProgress(id: string, position: number, duration: number) {
@@ -65,10 +71,13 @@ export function useWatchProgress() {
 		});
 	}
 
-	function toggleEp(e: SeasonEntry, index: number, watched: boolean) {
+	function toggleEpisode(e: SeasonEntry, index: number, watched: boolean) {
 		update(getEntryId(e), (saved) => {
 			const episodes = [...saved.episodes];
 			episodes[index] = watched;
+			if (watched) {
+				delete saved.episodeProgress?.[index];
+			}
 			return { ...saved, episodes, updatedAt: new Date().toISOString() };
 		});
 	}
@@ -91,13 +100,19 @@ export function useWatchProgress() {
 	}
 
 	function markAll(e: SeasonEntry, watched: boolean) {
-		update(getEntryId(e), (saved) => ({
-			...saved,
-			watched,
-			episodes: saved.episodes.map(() => watched),
-			updatedAt: new Date().toISOString(),
-		}));
+		update(getEntryId(e), (saved) => {
+			const next = {
+				...saved,
+				watched,
+				episodes: saved.episodes.map(() => watched),
+				updatedAt: new Date().toISOString(),
+			};
+			if (watched) {
+				delete next.episodeProgress;
+			}
+			return next;
+		});
 	}
 
-	return { store, setStore, get, toggleFilm, updateMovieProgress, toggleEp, updateEpisodeProgress, markAll };
+	return { store, setStore, get, toggleFilm, updateMovieProgress, toggleEpisode, updateEpisodeProgress, markAll };
 }

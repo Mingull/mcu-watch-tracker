@@ -7,7 +7,7 @@ import { formatTime, getEntryId } from "@/utils/functions";
 import { Play } from "lucide-react";
 
 export type ResumeItem = {
-	e: Entry;
+	entry: Entry;
 	episodeIndex?: number;
 	progress: PlaybackProgress;
 };
@@ -22,11 +22,11 @@ export function ContinueWatching({ resume, onResume }: ContinueWatchingProps) {
 		<div className="mb-6">
 			<h2 className="mb-3 text-lg font-semibold">Continue watching</h2>
 			{resume.length ?
-				resume.map(({ e, episodeIndex, progress }) => {
-					const title = episodeIndex !== undefined ? `${e.title} — Episode ${episodeIndex + 1}` : e.title;
+				resume.map(({ entry, episodeIndex, progress }) => {
+					const title = episodeIndex !== undefined ? `${entry.title} — Episode ${episodeIndex + 1}` : entry.title;
 
 					return (
-						<Card key={`${getEntryId(e)}-${episodeIndex ?? "movie"}`} className="mb-2 flex items-center justify-between gap-3 p-4">
+						<Card key={`${getEntryId(entry)}-${episodeIndex ?? "movie"}`} className="mb-2 flex items-center justify-between gap-3 p-4">
 							<div className="min-w-0 flex-1">
 								<div className="truncate font-medium">{title}</div>
 
@@ -37,7 +37,7 @@ export function ContinueWatching({ resume, onResume }: ContinueWatchingProps) {
 								<Progress className="mt-3" value={(progress.position / progress.duration) * 100} />
 							</div>
 
-							<Button size="sm" onClick={() => onResume({ id: getEntryId(e), title, episodeIndex, progress })}>
+							<Button size="sm" onClick={() => onResume({ id: getEntryId(entry), title, episodeIndex, progress })}>
 								<Play size={14} />
 								Resume
 							</Button>

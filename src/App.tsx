@@ -29,7 +29,7 @@ export type Tab = {
 };
 
 function App() {
-	const { store, setStore, get, toggleFilm, updateMovieProgress, toggleEp, updateEpisodeProgress, markAll } = useWatchProgress();
+	const { store, setStore, get, toggleFilm, updateMovieProgress, toggleEpisode, updateEpisodeProgress, markAll } = useWatchProgress();
 	const filters = useTimelineFilters(store, get);
 	const counts = useProgressStats(store, get);
 	const { filtered } = filters;
@@ -48,17 +48,17 @@ function App() {
 	});
 
 	const resume: ResumeItem[] = timeline
-		.flatMap((e): ResumeItem[] => {
-			const saved = get(e);
+		.flatMap((entry): ResumeItem[] => {
+			const saved = get(entry);
 
-			if (isSeasonEntry(e)) {
+			if (isSeasonEntry(entry)) {
 				return Object.entries(saved.episodeProgress ?? {}).flatMap(([index, progress]) => {
 					const episodeIndex = Number(index);
 					if (!progress || saved.episodes[episodeIndex]) return [];
-					return [{ e, episodeIndex, progress }];
+					return [{ entry, episodeIndex, progress }];
 				});
 			}
-			if (saved.progress && !saved.watched) return [{ e, progress: saved.progress }];
+			if (saved.progress && !saved.watched) return [{ entry, progress: saved.progress }];
 			return [];
 		})
 		.sort((a, b) => b.progress.updatedAt.localeCompare(a.progress.updatedAt))
@@ -152,7 +152,7 @@ function App() {
 							if (!open) setDetailsId(null);
 						}}
 						onToggleWatched={() => detailsEntry && toggleFilm(detailsEntry, !get(detailsEntry).watched)}
-						onToggleEpisode={(index, watched) => detailsEntry && isSeasonEntry(detailsEntry) && toggleEp(detailsEntry, index, watched)}
+						onToggleEpisode={(index, watched) => detailsEntry && isSeasonEntry(detailsEntry) && toggleEpisode(detailsEntry, index, watched)}
 						onMarkAll={(watched) => detailsEntry && isSeasonEntry(detailsEntry) && markAll(detailsEntry, watched)}
 						onSetProgress={(episodeIndex) => {
 							if (!detailsEntry) return;
